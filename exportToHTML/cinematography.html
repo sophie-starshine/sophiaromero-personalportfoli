@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematography - Sophia Romero</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- 1. NEW CINEMATOGRAPHY LAYOUT --- */
+        .cine-project {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 80px; /* Bottom margin for spacing between projects */
+            padding: 0 20px;
+            align-items: flex-start;
+        }
+
+        /* LEFT SIDE: The Poster */
+        .poster-column {
+            flex: 0 0 350px; /* Fixed width for the poster */
+            cursor: pointer;
+        }
+
+        .poster-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Soft shadow */
+            transition: transform 0.3s ease;
+        }
+
+        .poster-column:hover .poster-img {
+            transform: scale(1.02);
+        }
+
+        /* RIGHT SIDE: Info + Clips Grid */
+        .content-column {
+            flex: 1; /* Takes up the rest of the space */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Text Styling */
+        .project-info h2 {
+            font-size: 2.5rem;
+            color: #503d73; /* Dark Purple Title */
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+        }
+
+        .project-info h4 {
+            font-size: 1.1rem;
+            color: #6B5B95; /* Muted Purple Subtitle */
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        .project-info p {
+            color: #555; /* Dark Gray text */
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 95%;
+            font-size: 1rem;
+        }
+
+        /* --- DARK MODE TEXT OVERRIDES --- */
+        [data-theme="dark"] .project-info h2 { color: #ffd700; } /* Gold Title */
+        [data-theme="dark"] .project-info h4 { color: #e0e0e0; } /* Light Gray Subtitle */
+        [data-theme="dark"] .project-info p { color: #ccc; }     /* Lighter Gray Text */
+
+        /* The Mini Grid for Clips */
+        .clips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 Columns */
+            gap: 15px;
+        }
+
+        .clip-card {
+            aspect-ratio: 16 / 9; /* Widescreen shape */
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .clip-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .clip-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- 2. LIGHTBOX STYLES (Kept from your old code) --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        /* RESPONSIVE: Stack on mobile */
+        @media (max-width: 900px) {
+            .cine-project {
+                flex-direction: column;
+                align-items: center;
+            }
+            .poster-column {
+                width: 100%;
+                max-width: 400px;
+            }
+            .clips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <div class="nav-brand">
+            <a href="home.html">
+                <img src="pawc.png" alt="Sophia Romero" class="brand-icon">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html#home" class="nav-button">Home</a></li>
+            <li><a href="home.html#about" class="nav-button">About</a></li>
+            <li><a href="home.html#works-categories" class="nav-button">Works</a></li>
+            <li><a href="home.html#services" class="nav-button">Services</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon sun-icon"></span>
+                <span class="theme-icon moon-icon"></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main class="main">
+    <h2 style="text-align: left; max-width: 1200px; margin: 120px auto 40px; padding: 0 20px; font-size: 2.5rem; color: #333;" class="page-title">
+        Cinematography
+    </h2>
+
+    <div class="cine-project">
+
+        <div class="poster-column" onclick="openLightbox('secondglimpse.png', 'img')">
+            <img src="secondglimpse.png" alt="Second Glimpse Poster" class="poster-img">
+        </div>
+
+        <div class="content-column">
+
+            <div class="project-info">
+                <h2>Second Glimpse</h2>
+                <h4>Short Film — Time Travel Story | Director & Cinematographer</h4>
+                <p>
+                    Directed the narrative, guided performances, and developed the visual language of the film.
+                    Handled cinematography from shot composition to camera movement, crafting moods that reflected shifts in time.
+                </p>
+            </div>
+
+            <div class="clips-grid">
+                <div class="clip-card" onclick="openLightbox('scene1.png', 'img')">
+                    <img src="scene1.png" alt="Scene 1">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene2.png', 'img')">
+                    <img src="scene2.png" alt="Scene 2">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene3.png', 'img')">
+                    <img src="scene3.png" alt="Scene 3">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene4.png', 'img')">
+                    <img src="scene4.png" alt="Scene 4">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene5.png', 'img')">
+                    <img src="scene5.png" alt="Scene 5">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene6.png', 'img')">
+                    <img src="scene6.png" alt="Scene 6">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cine-project">
+
+        <div class="poster-column" onclick="openLightbox('tinginposter.png', 'img')">
+            <img src="tinginposter.png" alt="Tingin Poster" class="poster-img">
+        </div>
+
+        <div class="content-column">
+
+            <div class="project-info">
+                <h2>Tingin (by Cup of Joe)</h2>
+                <h4>Spec Music Video | Director, Editor & Cinematographer </h4>
+                <p>
+                    Spec MV for academic demonstration of Image/Video Processing. Direction, editing, and post-production (All rights reserved).
+                </p>
+            </div>
+
+            <div class="clips-grid">
+                <div class="clip-card" onclick="openLightbox('scene-1.jpg', 'img')">
+                    <img src="scene-1.jpg" alt="Scene 1">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene-2.jpg', 'img')">
+                    <img src="scene-2.jpg" alt="Scene 2">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene-5.jpg', 'img')">
+                    <img src="scene-5.jpg" alt="Scene 3">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene-4.jpg', 'img')">
+                    <img src="scene-4.jpg" alt="Scene 4">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene-3.jpg', 'img')">
+                    <img src="scene-3.jpg" alt="Scene 5">
+                </div>
+                <div class="clip-card" onclick="openLightbox('scene-6.jpg', 'img')">
+                    <img src="scene-6.jpg" alt="Scene 6">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" class="lightbox-content" style="display:none;">
+    <video id="lightbox-vid" class="lightbox-content" controls style="display:none;"></video>
+</div>
+
+<footer id="contact" class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>𐔌՞. .՞𐦯</h3>
+                <p>Let's make something meaningful together!</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:cupidischewpid@gmail.com" class="contact-link">
+                    <span class="contact-icon"></span>
+                    cupidischewpid@gmail.com
+                </a>
+                <a href="https://www.instagram.com/cupidhails" class="contact-link" target="_blank">
+                    <span class="contact-icon"></span>
+                    Instagram
+                </a>
+                <a href="https://ko-fi.com/cupidhails" class="contact-link" target="_blank">
+                    <span class="contact-icon"></span>
+                    Ko-fi
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2024 Sophia Romero. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // THEME LOGIC
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+    const sunIcon = document.querySelector(".sun-icon");
+    const moonIcon = document.querySelector(".moon-icon");
+    const pageTitle = document.querySelector(".page-title"); // Select the page title
+
+    const currentTheme = localStorage.getItem("theme") || "light";
+    body.setAttribute("data-theme", currentTheme);
+
+    function updateThemeIcon() {
+        if (body.getAttribute("data-theme") === "dark") {
+            sunIcon.style.display = "inline";
+            moonIcon.style.display = "none";
+            // Manually fix page title color if needed
+            if(pageTitle) pageTitle.style.color = "#fff";
+        } else {
+            sunIcon.style.display = "none";
+            moonIcon.style.display = "inline";
+            if(pageTitle) pageTitle.style.color = "#333";
+        }
+    }
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateThemeIcon();
+    });
+
+    // LIGHTBOX LOGIC
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVid = document.getElementById('lightbox-vid');
+
+    function openLightbox(file, type) {
+        lightbox.style.display = 'flex';
+        if (type === 'img') {
+            lightboxVid.style.display = 'none';
+            lightboxVid.pause();
+            lightboxImg.style.display = 'block';
+            lightboxImg.src = file;
+        } else if (type === 'video') {
+            lightboxImg.style.display = 'none';
+            lightboxVid.style.display = 'block';
+            lightboxVid.src = file;
+            lightboxVid.play();
+        }
+    }
+    function closeLightbox() {
+        lightbox.style.display = 'none';
+        lightboxVid.pause();
+        lightboxVid.src = "";
+    }
+</script>
+
+</body>
+</html>

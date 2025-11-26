@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illustration Projects - Sophia Romero</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .item-overlay {
+            position: relative;
+            transform: none;
+            background: transparent;
+            padding: 15px 5px 0 5px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .item-overlay h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            color: #ffd700;
+        }
+
+        .item-overlay p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #ddd;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <div class="nav-brand">
+            <a href="home.html">
+                <img src="pawc.png" alt="Sophia Romero" class="brand-icon">
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="home.html#home" class="nav-button">Home</a></li>
+            <li><a href="home.html#about" class="nav-button">About</a></li>
+            <li><a href="home.html#works-categories" class="nav-button">Works</a></li>
+            <li><a href="home.html#services" class="nav-button">Services</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon sun-icon"></span>
+                <span class="theme-icon moon-icon"></span>
+            </button>
+
+
+        </div>
+    </nav>
+</header>
+
+<main class="main">
+    <h2 style="text-align: left; max-width: 1200px; margin: 120px auto 1px; padding: 0 20px;">Illustrations</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item" onclick="openLightbox('siren.jpg', 'img')">
+            <img src="siren.jpg" alt="siren">
+            <div class="item-overlay">
+                <h3>Bubble Bath</h3>
+                <p>A personal artwork to capture a scene made of original characters.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('medisina.png', 'img')">
+            <img src="medisina.png" alt="Medisina">
+            <div class="item-overlay">
+                <h3>Medisina</h3>
+                <p>A commission based on Zild Benitez's song "Medisina"</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('fairy.png', 'img')">
+            <img src="fairy.png" alt="Fairy">
+            <div class="item-overlay">
+                <h3>Water Lily</h3>
+                <p>A personal artwork made with the thought of a Nymph appearing among water lillies.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('alhaitham.png', 'img')">
+            <img src="alhaitham.png" alt="Alhaitham">
+            <div class="item-overlay">
+                <h3>Alhaitham</h3>
+                <p>Genshin Impact character photocard visual.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('kaveh.png', 'img')">
+            <img src="kaveh.png" alt="Kaveh">
+            <div class="item-overlay">
+                <h3>Kaveh</h3>
+                <p>Genshin Impact character photocard visual.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('hearthsiblings.png', 'img')">
+            <img src="hearthsiblings.png" alt="Lyney, Lynette, & Freminette">
+            <div class="item-overlay">
+                <h3>Lyney, Lynette, & Freminette</h3>
+                <p>Genshin Impact character photocard visual.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('littlewitch.png', 'img')">
+            <img src="littlewitch.png" alt="Little Witch">
+            <div class="item-overlay">
+                <h3>Tiny Witch</h3>
+                <p>Story illustration for a side-scroller game.</p>
+            </div>
+        </div>
+
+        </div>
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" class="lightbox-content" style="display:none;">
+    <video id="lightbox-vid" class="lightbox-content" controls style="display:none;"></video>
+</div>
+
+<footer id="contact" class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>𐔌՞. .՞𐦯</h3>
+                <p>Let's make something meaningful together!</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:cupidischewpid@gmail.com" class="contact-link">
+                    <span class="contact-icon"></span>
+                    cupidischewpid@gmail.com
+                </a>
+                <a href="https://www.instagram.com/cupidhails" class="contact-link" target="_blank">
+                    <span class="contact-icon"></span>
+                    Instagram
+                </a>
+                <a href="https://ko-fi.com/cupidhails" class="contact-link" target="_blank">
+                    <span class="contact-icon"></span>
+                    Ko-fi
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2024 Sophia Romero. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+    const sunIcon = document.querySelector(".sun-icon");
+    const moonIcon = document.querySelector(".moon-icon");
+
+    const currentTheme = localStorage.getItem("theme") || "light";
+    body.setAttribute("data-theme", currentTheme);
+
+    function updateThemeIcon() {
+        if (body.getAttribute("data-theme") === "dark") {
+            sunIcon.style.display = "inline";
+            moonIcon.style.display = "none";
+        } else {
+            sunIcon.style.display = "none";
+            moonIcon.style.display = "inline";
+        }
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateThemeIcon();
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVid = document.getElementById('lightbox-vid');
+
+    function openLightbox(file, type) {
+        lightbox.style.display = 'flex';
+
+        if (type === 'img') {
+            lightboxVid.style.display = 'none';
+            lightboxVid.pause();
+            lightboxImg.style.display = 'block';
+            lightboxImg.src = file;
+        } else if (type === 'video') {
+            lightboxImg.style.display = 'none';
+            lightboxVid.style.display = 'block';
+            lightboxVid.src = file;
+            lightboxVid.play();
+        }
+    }
+
+    function closeLightbox() {
+        lightbox.style.display = 'none';
+        lightboxVid.pause();
+        lightboxVid.src = "";
+    }
+</script>
+
+</body>
+</html>
