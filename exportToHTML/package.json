@@ -1,8 +1,10 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/exportToHTML/home.html"
-    }
-  ]
+  "name": "FINAL EXAM – Personal Portfolio Website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true
 }
