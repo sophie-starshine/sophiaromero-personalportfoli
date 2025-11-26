@@ -15,7 +15,7 @@
     --shadow: rgba(107, 91, 149, 0.1);
     --shadow-hover: rgba(107, 91, 149, 0.15);
 
-    --body-bg-image: url('exportToHTML/Home.png');
+    --body-bg-image: url('Home.png');
 }
 
 [data-theme="dark"] {
@@ -29,7 +29,7 @@
     --shadow: rgba(0, 0, 0, 0.3);
     --shadow-hover: rgba(0, 0, 0, 0.4);
 
-    --body-bg-image: url('exportToHTML/bgdarkmode.png');
+    --body-bg-image: url('bgdarkmode.png');
 }
 
 /* Universal selector fix: Remove the curly brace outside the block */
@@ -251,14 +251,14 @@ body {
 }
 
 .hero-title-image {
-    content: url('exportToHTML/sophiaromerotitle.png');
+    content: url('sophiaromerotitle.png');
     max-width: 100%;
     height: auto;
     margin-bottom: 1rem;
 }
 
 .hero-professions-image {
-    content: url('exportToHTML/profession.png');
+    content: url('profession.png');
     max-width: 100%;
     height: auto;
     margin-bottom: 1rem;
@@ -266,11 +266,11 @@ body {
 
 /* Dark mode image sources */
 [data-theme="dark"] .hero-title-image {
-    content: url('exportToHTML/sophiaromerotitle.png');
+    content: url('sophiaromerotitle.png');
 }
 
 [data-theme="dark"] .hero-professions-image {
-    content: url('exportToHTML/profession light.png');
+    content: url('profession light.png');
 }
 
 /* Ensure the parent container handles the layout as before */
